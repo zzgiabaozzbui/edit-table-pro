@@ -5,6 +5,23 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-07
+
+### Added
+- **`llms.txt` for AI coding agents** — a Markdown entry point with the key facts (string values, required
+  props, ref API, what is not supported), a minimal example and links to the user guides. Shipped in the npm
+  package together with the English guides `docs/user/*.md`, so agents can read them from `node_modules`.
+- **JSDoc on the public API** — `ColDef` fields, `<EditableTable>`, its main options, the ref methods
+  (`getDirtyRows`, `markSaved`, `setData`, `validate`) and `exportCsv` now carry descriptions in the
+  published `.d.ts`. No runtime change.
+
+### Changed
+- **README** — new "When to use / When not to use" and FAQ sections; more npm keywords.
+- **Limitations guide (EN + VI)** — dropped items that are now supported (frozen columns, row reorder,
+  sorting, column hiding, multi-row selection, data reset via `setData`) and listed the real gaps: fixed row
+  height, no per-column filter, no column reorder, no pinned data rows, no formulas or `.xlsx`, no context
+  menu.
+
 ## [0.7.0] — 2026-11-26
 
 ### Added
@@ -270,7 +287,9 @@ Virtual scroll, inline validation, side effects, undo/redo, fill handle,
 multi-cell selection, Excel/Sheets paste, row selection, column resize, CSV
 export, theming.
 
-[Unreleased]: https://github.com/zzgiabaozzbui/edit-table-pro/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/zzgiabaozzbui/edit-table-pro/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/zzgiabaozzbui/edit-table-pro/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/zzgiabaozzbui/edit-table-pro/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/zzgiabaozzbui/edit-table-pro/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/zzgiabaozzbui/edit-table-pro/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/zzgiabaozzbui/edit-table-pro/compare/v0.3.1...v0.4.0

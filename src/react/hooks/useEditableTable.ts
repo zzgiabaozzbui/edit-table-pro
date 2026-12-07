@@ -51,15 +51,24 @@ import { useRowSelection } from "./useRowSelection";
 import { useSideEffect } from "./useSideEffect";
 
 export type UseEditableTableOptions<T> = {
+  /** Column definitions. */
   columns: ColDef<T>[];
+  /** Starting rows; the table keeps its own copy after mount (use `value` for controlled data). */
   initialData: T[];
+  /** Fixed row height in px. Default from `size`. */
   rowHeight?: number;
+  /** Stable unique id per row; do not use the array index. */
   getRowId: (row: T) => string;
+  /** Color and font overrides. */
   theme?: TableTheme;
+  /** Factory for new rows; enables the "+ Add row" button and row append on paste. */
   createRow?: () => T;
+  /** Enables the checkbox column; called with the selected row ids. */
   onSelectionChange?: (ids: RowId[]) => void;
   onCellClick?: CellClickHandler;
+  /** Called after a cell value is committed. */
   onCellCommit?: (info: CellCommitInfo) => void;
+  /** Called with the updated row after a cell commit. */
   onRowSave?: (row: T) => void | Promise<void>;
   /** Called once per paste with the cells that could not be written. */
   onPasteSkipped?: (cells: PasteSkippedCell[]) => void;
@@ -78,6 +87,7 @@ export type UseEditableTableOptions<T> = {
   rowDraggable?: boolean;
   onRowReorder?: (fromIndex: number, toIndex: number) => void;
   autoFocus?: boolean;
+  /** Controlled rows; mutations are reported through `onChange` instead of internal state. */
   value?: T[];
   onChange?: (rows: T[]) => void;
   emptyText?: string;

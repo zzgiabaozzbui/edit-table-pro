@@ -24,6 +24,7 @@
 - [Documentation](#documentation)
 - [Browser Support](#browser-support)
 - [How It Works](#how-it-works)
+- [FAQ](#faq)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License](#license)
@@ -135,6 +136,18 @@ Some of these features are on `main` and not yet published to npm — see [CHANG
 
 **TanStack Table** is the right call for read-only displays and fully custom designs. **AG Grid** is the honest answer if you need grouping, pivot, tree data or server-side data sources. **edit-table-pro** is for forms-at-scale: users type, paste, fill and undo, and it just works.
 
+### When to use
+
+- Users enter or correct many rows at once: price lists, inventory, timesheets, import review, bulk data entry.
+- You need Excel-like editing (paste, fill handle, undo) inside a React app without a paid license.
+- The dataset fits in the browser: thousands to 50,000+ rows, loaded client-side.
+
+### When not to use
+
+- You need row grouping, pivot, tree data, master-detail or a server-side row model → AG Grid.
+- You need formulas, `.xlsx` export or variable row height → Handsontable or a spreadsheet library.
+- The table is read-only with a fully custom look → TanStack Table.
+
 ---
 
 ## Keyboard Shortcuts
@@ -241,6 +254,42 @@ src/
 - **No React state for data** — row data, dirty rows and edit sessions live in refs and external stores. Only UI state (scroll position, fill preview) goes through `useState`.
 - **`useSyncExternalStore`** — each cell subscribes to its own session key. 50k rows, one keystroke, one re-render.
 - **Pointer Events, not Mouse Events** — drags use `setPointerCapture`; Chrome's native drag mode blocks `mouseup`, Pointer Events don't.
+
+---
+
+## FAQ
+
+### How do I paste data from Excel or Google Sheets into a React table?
+
+Render `<EditableTable>` and press `Ctrl+V` on a cell. The tab-separated clipboard text is mapped to columns starting at the active cell, each cell is validated, and extra lines append new rows when `createRow` is set. Cells that cannot be written are reported through `onPasteSkipped`.
+
+### Can a React editable table handle 50,000 rows?
+
+Yes. Rows are virtualized and each cell subscribes only to its own edit session, so one keystroke re-renders one cell. Row height is fixed. See the [Performance Guide](./docs/user/09-performance.md).
+
+### How do I save only the rows the user changed?
+
+Use the imperative ref:
+
+```tsx
+const ref = useRef<EditableTableRef<Product>>(null)
+
+async function save() {
+  const changes = ref.current!.getDirtyRows() // [{ rowId, changes: { colKey: value } }]
+  await api.save(changes)
+  ref.current!.markSaved()
+}
+
+<EditableTable ref={ref} columns={columns} initialData={data} getRowId={(r) => r.id} />
+```
+
+### Why are all cell values strings?
+
+Strings keep paste, fill, undo and CSV export lossless (for example, phone numbers keep their leading zero). Use `validate` and `format` per column, and convert numbers when you submit.
+
+### Is it free for commercial use?
+
+Yes. edit-table-pro is MIT-licensed, with no paid tier and no feature behind a license key.
 
 ---
 

@@ -23,7 +23,9 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "llms.txt",
+    "docs/user/*.md"
   ],
   "sideEffects": [
     "**/*.css"
@@ -33,6 +35,13 @@
     "table",
     "editable",
     "datagrid",
+    "data-grid",
+    "grid",
+    "react-component",
+    "typescript",
+    "inline-edit",
+    "excel",
+    "paste",
     "virtual-scroll",
     "data-entry",
     "spreadsheet",

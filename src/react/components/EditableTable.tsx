@@ -13,6 +13,7 @@ import { VirtualBody } from "./VirtualBody";
 
 type EditableTableProps<T extends Record<string, string>> =
   UseEditableTableOptions<T> & {
+    /** Height of the scroll area in px. Default 600. */
     height?: number;
   };
 
@@ -331,6 +332,13 @@ function EditableTableInner<T extends Record<string, string>>(
   );
 }
 
+/**
+ * Editable, virtualized data grid: validation, undo/redo, fill handle, paste from Excel.
+ * All cell values are strings. Import `edit-table-pro/style.css` once.
+ *
+ * @example
+ * <EditableTable columns={columns} initialData={rows} getRowId={(r) => r.id} height={400} />
+ */
 export const EditableTable = forwardRef(EditableTableInner) as <
   T extends Record<string, string>,
 >(

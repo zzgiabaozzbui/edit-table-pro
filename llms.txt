@@ -1,0 +1,51 @@
+# edit-table-pro
+
+> Editable data grid component for React 18+. One `<EditableTable>` gives spreadsheet-style editing for 50,000+ rows: virtual scroll, per-cell validation, async side effects, undo/redo, fill handle, multi-cell selection, paste from Excel / Google Sheets, CSV export. Zero runtime dependencies (peer deps: `react`, `react-dom` ≥ 18). MIT.
+
+Key facts for code generation:
+
+- Install: `npm install edit-table-pro`. Import the stylesheet once: `import 'edit-table-pro/style.css'`.
+- Required props: `columns: ColDef<T>[]`, `initialData: T[]`, `getRowId: (row: T) => string`. Optional `height` (px, default 600).
+- Every cell value is a `string`. Row type `T` must be `Record<string, string>`; convert numbers / booleans to strings before passing data in.
+- Column `type`: `'text' | 'number' | 'date' | 'select' | 'boolean' | 'textarea'`. `select` needs `options: { label, value }[]`.
+- `validate(value, row)` returns `{ ok: true }` or `{ ok: false, error: string }`; a failing value is not committed.
+- A column with `render` is display-only (not editable, skipped by keyboard, excluded from CSV). Use `renderEditor` for a custom editor.
+- Imperative API via `ref` (`EditableTableRef`): `getDirtyRows()`, `markSaved(rowIds?)`, `setData(rows)`, `scrollToRow(rowId)`, `validate(rowId, colKey)`, `removeRows(rowIds)`.
+- Controlled data: also pass `value` + `onChange`; the table then reports every mutation through `onChange` instead of keeping its own rows.
+- Not supported: row grouping, pivot, tree data, server-side data source, `.xlsx` export, formula engine, variable row height. Use AG Grid for those.
+
+Minimal example:
+
+```tsx
+import { EditableTable, type ColDef } from 'edit-table-pro'
+import 'edit-table-pro/style.css'
+
+type Row = { id: string; name: string; price: string }
+
+const columns: ColDef<Row>[] = [
+  { key: 'name', type: 'text', header: 'Name', width: 200 },
+  { key: 'price', type: 'number', header: 'Price',
+    validate: (v) => (Number(v) >= 0 ? { ok: true } : { ok: false, error: 'Must be ≥ 0' }) },
+]
+
+export function App({ rows }: { rows: Row[] }) {
+  return <EditableTable columns={columns} initialData={rows} getRowId={(r) => r.id} height={400} />
+}
+```
+
+## Docs
+
+- [README](README.md): features, comparison with TanStack Table / AG Grid / Handsontable, keyboard shortcuts, theming
+- [Getting Started](docs/user/01-getting-started.md): setup, all `<EditableTable>` props, first working table
+- [ColDef Reference](docs/user/02-col-def-reference.md): every column field with types and examples
+- [Validation](docs/user/03-validation.md): sync validation, cross-column rules, error display
+- [Side Effects](docs/user/04-side-effects.md): auto-save, dependent fields, debounce, abort
+- [Fill & Selection](docs/user/05-fill-and-selection.md): fill handle, multi-cell selection, paste from spreadsheets
+- [Row Management](docs/user/06-row-management.md): add rows, row selection, batch append
+- [Export & Submit](docs/user/07-export-and-submit.md): CSV export, dirty rows, submit flow
+- [Custom Render](docs/user/08-custom-render.md): buttons, badges, custom editors
+
+## Optional
+
+- [Performance Guide](docs/user/09-performance.md): benchmarks, sweet spots, pitfalls
+- [Changelog](https://github.com/zzgiabaozzbui/edit-table-pro/blob/main/CHANGELOG.md): release history

@@ -1,6 +1,7 @@
 import { isRenderOnly } from "../col-kind";
 import type { ColDef } from "../types";
 
+/** Download rows as a UTF-8 CSV with BOM (opens correctly in Excel). Skips hidden and `render`-only columns. */
 export function exportCsv<T extends Record<string, string>>(
   filename: string,
   columns: ColDef<T>[],

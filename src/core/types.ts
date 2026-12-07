@@ -47,33 +47,60 @@ export type SideEffectFn<T = Record<string, string>> = (
   ctx: SideEffectContext<T>,
 ) => Promise<void>;
 
+/**
+ * Column definition for `<EditableTable>`.
+ *
+ * @example
+ * const columns: ColDef<Product>[] = [
+ *   { key: "name", type: "text", header: "Name", width: 200 },
+ *   { key: "price", type: "number", validate: (v) => (Number(v) >= 0 ? { ok: true } : { ok: false, error: "Must be ≥ 0" }) },
+ * ];
+ */
 export type ColDef<T = Record<string, string>> = {
+  /** Property of the row this column reads and writes. */
   key: keyof T & string;
+  /** Editor kind. Values are always stored as strings; `type` does not coerce them. `select` needs `options`. */
   type: "text" | "number" | "date" | "select" | "boolean" | "textarea";
+  /** Header label. Defaults to `key`. */
   header?: string;
+  /** Native tooltip on the header cell. */
   headerTooltip?: string;
   /** Sticky footer summary for this column: auto-computed or custom renderer */
   footer?: "sum" | "count" | "avg" | ((rows: T[]) => string);
+  /** Placeholder shown in empty editable cells. */
   placeholder?: string;
+  /** Initial width in px; users can resize. Default 150. */
   width?: number;
+  /** Text alignment. Default `"left"`. */
   align?: "left" | "center" | "right";
+  /** Clip overflowing text with an ellipsis instead of wrapping. */
   ellipsis?: boolean;
+  /** Hide the column from the table and from CSV export. */
   hidden?: boolean;
+  /** Clicking the header sorts by this column. */
   sortable?: boolean;
+  /** Custom sort order. Default: numeric for `type: "number"`, otherwise `localeCompare`. */
   sortComparator?: (a: string, b: string) => number;
   /** Freeze this column to the left/right edge of the horizontal scroll (#15) */
   fixed?: "left" | "right";
+  /** `false` = read-only; a function decides per row. Default `true`. */
   editable?: boolean | ((row: T) => boolean);
+  /** Choices for `type: "select"`. */
   options?: { label: string; value: string }[];
+  /** Sync validation; a value returning `{ ok: false }` shows the error and is not committed. */
   validate?: (value: string, row: T) => ValidationResult;
+  /** Transforms the value after validation passes, before it is stored. */
   format?: (value: string) => string;
+  /** Async work after the value changes (auto-save, dependent fields); `ctx.signal` aborts stale runs. */
   sideEffect?: {
     trigger: "change" | "blur";
     debounceMs?: number;
     handler: SideEffectFn<T>;
   };
+  /** Display-only content (buttons, badges). The cell is not editable, keyboard skips it, CSV export omits it. */
   // biome-ignore lint/suspicious/noExplicitAny: return type is ReactNode in the React layer
   render?: (value: string, row: T, index: number) => any;
+  /** Custom editor; call `ctx.commit(value)` to save and register the focus element with `ctx.ref`. */
   // biome-ignore lint/suspicious/noExplicitAny: return type is ReactNode in the React layer
   renderEditor?: (value: string, ctx: RenderEditorContext<T>) => any;
 };

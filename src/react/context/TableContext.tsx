@@ -98,10 +98,14 @@ export type TableContextValue<T = Record<string, string>> = {
   effectiveFixed: (colKey: string) => PinSide;
   setPin: (colKey: ColKey, side: PinSide) => void;
   // Feature 10: Imperative ref API (#20)
+  /** Replace all rows. */
   setData: (rows: T[]) => void;
   scrollToRow: (rowId: RowId) => void;
+  /** Run the column's `validate` on the current cell value. */
   validate: (rowId: RowId, colKey: ColKey) => ValidationResult;
+  /** Rows changed since load or the last `markSaved`, with only the changed columns. */
   getDirtyRows: () => SubmitRow[];
+  /** Clear dirty state for the given rows, or all rows when omitted. */
   markSaved: (rowIds?: RowId[]) => void;
   onCellCommit?: (info: CellCommitInfo) => void;
   handlePaste: (e: ClipboardEvent<HTMLDivElement>) => void;

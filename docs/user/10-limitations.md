@@ -30,35 +30,23 @@ const payload = changes.map(c => ({
 
 ---
 
-## Single-row selection range only
+## Fixed row height
 
-Multi-cell selection and fill handle operate **within a single row** horizontally (cell selection range). Vertical fill extends across multiple rows, but the selection anchor must be within one row.
-
-There is no "rectangular selection" spanning multiple rows and columns simultaneously (like Excel's multi-row range select + bulk edit).
+Every row has the same height (`rowHeight`, or the default for `size`). Variable or auto-sized row heights are not supported. A `textarea` cell shows its value on one line and opens a floating editor for multi-line text.
 
 ---
 
-## No column freezing
+## No per-column filter
 
-Sticky (frozen) columns are not supported. All columns scroll horizontally together.
+`searchable` adds one search box that matches across all columns. There is no filter per column yet ([#62](https://github.com/zzgiabaozzbui/edit-table-pro/issues/62)). Filter `initialData` (or the controlled `value`) yourself if you need it now.
 
----
-
-## No row reordering
-
-The table does not provide drag-to-reorder rows. Rows are displayed in the order of `initialData` / `appendRows`.
+Sorting is client-side only: set `sortable` on a column. Server-side sort or filter means fetching new rows and passing them in with `ref.setData(rows)` or the controlled `value`.
 
 ---
 
-## No column hiding toggle built-in
+## No column reordering
 
-`hidden: true` on a `ColDef` hides a column, but there is no built-in column visibility picker UI. You can build one externally by conditionally setting `hidden` on your column definitions.
-
----
-
-## No sorting or filtering
-
-The table does not sort or filter rows. Apply sorting/filtering to `initialData` before passing it in. For large datasets with server-side sort/filter, remount the table with `key` to reset with new data.
+Columns can be resized by dragging the header edge, and hidden, shown or pinned left/right from the header menu, but not dragged to a new position. Change the order of your `columns` array instead.
 
 ---
 
@@ -76,7 +64,7 @@ Only rows are virtualized. All visible columns are rendered for each visible row
 
 ## No tree / grouped rows
 
-Hierarchical (parent-child) rows and row groups are not supported. The table renders a flat list.
+Hierarchical (parent-child) rows, row groups, pivot and master-detail are not supported. The table renders a flat list.
 
 ---
 
@@ -86,33 +74,41 @@ Hierarchical (parent-child) rows and row groups are not supported. The table ren
 
 ---
 
-## No built-in pagination
+## No pinned rows
 
-The virtual list handles large datasets without pagination — but the entire dataset lives in memory. For datasets that must be fetched page-by-page from a server, you would need to append rows as the user scrolls (use `appendRows` from context) or replace data by remounting with a new `key`.
+The header row stays visible while scrolling (`sticky`), and `footer` on a column adds a sticky summary row. Pinning arbitrary data rows to the top or bottom is not supported.
 
 ---
 
-## Data resets require remount
+## No built-in pagination
 
-There is no prop to replace all row data after mount. To reset the table (e.g. after navigating to a different record), change the component's `key`:
+The virtual list handles large datasets without pagination — but the entire dataset lives in memory. For data fetched page by page from a server, append rows as the user scrolls (`appendRows` from context) or replace the data with `ref.setData(rows)`.
 
-```tsx
-<EditableTable key={recordId} initialData={record.rows} ... />
-```
+---
+
+## No formulas or `.xlsx` export
+
+Cells hold plain values; there is no formula engine. Export is CSV only (UTF-8 with BOM, opens in Excel).
+
+---
+
+## No context menu
+
+Right-click does not open a copy / paste / fill menu yet. Use the keyboard shortcuts (`Ctrl+C`, `Ctrl+V`, `Ctrl+D`, `Ctrl+R`) or the fill handle.
 
 ---
 
 ## When to use an alternative
 
-Consider a full-featured grid library (AG Grid, TanStack Table, Handsontable) if you need:
+Consider a full-featured grid library (AG Grid, Handsontable) if you need:
 
-- Multi-row rectangular selection
-- Frozen (pinned) columns or rows
-- Column hiding/reordering picker built-in
-- Server-side sorting, filtering, and pagination UI
-- Tree / grouped rows
-- Cell merging
-- Excel-like formula evaluation
-- Mobile touch support
+- Server-side row model with sorting, filtering and pagination UI
+- Tree / grouped rows, pivot, master-detail
+- Cell merging or pinned data rows
+- Column drag-to-reorder
+- Excel-like formula evaluation or `.xlsx` export
+- Variable row height
+
+For a read-only table with a fully custom look, a headless library such as TanStack Table is a better fit.
 
 edit-table-pro is best suited for **data-entry forms as tables** — a bounded dataset where users need to edit many rows quickly, with validation, auto-save, undo/redo, and fill-down support.

@@ -48,4 +48,5 @@ export function App({ rows }: { rows: Row[] }) {
 ## Optional
 
 - [Performance Guide](docs/user/09-performance.md): benchmarks, sweet spots, pitfalls
+- [Limitations](docs/user/10-limitations.md): what is not supported and which alternative to use
 - [Changelog](https://github.com/zzgiabaozzbui/edit-table-pro/blob/main/CHANGELOG.md): release history

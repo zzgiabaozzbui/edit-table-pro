@@ -6,6 +6,7 @@
   "description": "Editable data grid for React 18+: virtual scroll for 50,000+ rows, per-cell validation, async side effects, undo/redo, fill handle, paste from Excel, CSV export. Zero runtime dependencies.",
   "folders": ["docs/user"],
   "excludeFolders": ["docs/user/vi"],
+  "previousVersions": [{ "tag": "v0.8.0" }],
   "rules": [
     "Import the stylesheet once: import 'edit-table-pro/style.css'",
     "Every cell value is a string: row type T must be Record<string, string>, convert numbers and booleans before passing data in",

@@ -1,5 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/zzgiabaozzbui/edit-table-pro",
+  "public_key": "pk_TSruvnbOKEYsbAWUo8sDA",
   "projectTitle": "edit-table-pro",
   "description": "Editable data grid for React 18+: virtual scroll for 50,000+ rows, per-cell validation, async side effects, undo/redo, fill handle, paste from Excel, CSV export. Zero runtime dependencies.",
   "folders": ["docs/user"],

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "edit-table-pro",
+  "description": "Editable data grid for React 18+: virtual scroll for 50,000+ rows, per-cell validation, async side effects, undo/redo, fill handle, paste from Excel, CSV export. Zero runtime dependencies.",
+  "folders": ["docs/user"],
+  "excludeFolders": ["docs/user/vi"],
+  "rules": [
+    "Import the stylesheet once: import 'edit-table-pro/style.css'",
+    "Every cell value is a string: row type T must be Record<string, string>, convert numbers and booleans before passing data in",
+    "getRowId must return a stable unique id per row, never the array index",
+    "validate returns { ok: true } or { ok: false, error }; it is synchronous, use sideEffect for async checks",
+    "A column with render is display-only; use renderEditor for a custom editor that still supports paste, fill and undo"
+  ]
+}

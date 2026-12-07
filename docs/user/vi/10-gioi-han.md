@@ -30,35 +30,23 @@ const payload = changes.map(c => ({
 
 ---
 
-## Chỉ chọn vùng một dòng
+## Chiều cao dòng cố định
 
-Chọn nhiều cell và fill handle hoạt động **trong một dòng** theo chiều ngang (cell selection range). Fill dọc mở rộng qua nhiều dòng, nhưng anchor chọn phải trong một dòng.
-
-Không có "chọn vùng hình chữ nhật" trải qua nhiều dòng và cột cùng lúc (như multi-row range select + bulk edit của Excel).
+Mọi dòng cao bằng nhau (`rowHeight`, hoặc giá trị mặc định theo `size`). Không hỗ trợ chiều cao dòng thay đổi hay tự co giãn theo nội dung. Cell `textarea` hiển thị giá trị trên một dòng và mở ô soạn nổi để nhập nhiều dòng.
 
 ---
 
-## Không có cố định cột
+## Không có filter theo từng cột
 
-Cột sticky (frozen) không được hỗ trợ. Tất cả cột cuộn ngang cùng nhau.
+`searchable` thêm một ô tìm kiếm khớp trên mọi cột. Chưa có filter riêng cho từng cột ([#62](https://github.com/zzgiabaozzbui/edit-table-pro/issues/62)). Nếu cần ngay, hãy tự lọc `initialData` (hoặc `value` ở chế độ controlled).
 
----
-
-## Không có sắp xếp lại dòng
-
-Bảng không cung cấp kéo-thả để sắp xếp lại dòng. Dòng hiển thị theo thứ tự của `initialData` / `appendRows`.
+Sort chỉ chạy phía client: đặt `sortable` trên cột. Sort hoặc filter phía server nghĩa là fetch dòng mới rồi truyền vào bằng `ref.setData(rows)` hoặc `value` controlled.
 
 ---
 
-## Không có bộ toggle ẩn/hiện cột built-in
+## Không kéo đổi thứ tự cột
 
-`hidden: true` trên `ColDef` ẩn cột, nhưng không có UI chọn ẩn/hiện cột sẵn có. Bạn có thể tự xây dựng bên ngoài bằng cách đặt `hidden` có điều kiện trên định nghĩa cột.
-
----
-
-## Không có sort hoặc filter
-
-Bảng không sort hoặc filter dòng. Áp dụng sort/filter cho `initialData` trước khi truyền vào. Với dataset lớn có sort/filter server-side, remount bảng bằng `key` để reset với dữ liệu mới.
+Cột có thể đổi độ rộng bằng cách kéo mép header, và ẩn, hiện hoặc ghim trái/phải từ menu header, nhưng không kéo được sang vị trí khác. Hãy đổi thứ tự trong mảng `columns`.
 
 ---
 
@@ -76,7 +64,7 @@ Chỉ dòng được virtual hóa. Tất cả cột hiển thị được render
 
 ## Không có dòng tree / nhóm
 
-Dòng phân cấp (cha-con) và nhóm dòng không được hỗ trợ. Bảng render danh sách phẳng.
+Dòng phân cấp (cha-con), nhóm dòng, pivot và master-detail không được hỗ trợ. Bảng render danh sách phẳng.
 
 ---
 
@@ -86,33 +74,41 @@ Merge cell kiểu `colspan` / `rowspan` không được hỗ trợ.
 
 ---
 
-## Không có phân trang built-in
+## Không ghim dòng dữ liệu
 
-Virtual list xử lý dataset lớn mà không cần phân trang — nhưng toàn bộ dataset nằm trong bộ nhớ. Với dataset phải được fetch theo trang từ server, bạn cần append dòng khi người dùng cuộn (dùng `appendRows` từ context) hoặc thay thế dữ liệu bằng cách remount với `key` mới.
+Dòng header giữ nguyên khi cuộn nếu bật `sticky`, và `footer` trên cột thêm một dòng tổng hợp cố định. Không hỗ trợ ghim một dòng dữ liệu bất kỳ lên đầu hoặc xuống cuối.
 
 ---
 
-## Reset dữ liệu cần remount
+## Không có phân trang built-in
 
-Không có prop để thay thế toàn bộ dữ liệu dòng sau khi mount. Để reset bảng (ví dụ sau khi điều hướng đến record khác), đổi `key` của component:
+Virtual list xử lý dataset lớn mà không cần phân trang — nhưng toàn bộ dataset nằm trong bộ nhớ. Với dữ liệu fetch theo trang từ server, hãy append dòng khi người dùng cuộn (`appendRows` từ context) hoặc thay toàn bộ dữ liệu bằng `ref.setData(rows)`.
 
-```tsx
-<EditableTable key={recordId} initialData={record.rows} ... />
-```
+---
+
+## Không có công thức hay xuất `.xlsx`
+
+Cell chứa giá trị thuần, không có engine công thức. Chỉ xuất CSV (UTF-8 có BOM, mở đúng trong Excel).
+
+---
+
+## Không có menu chuột phải
+
+Chuột phải chưa mở menu copy / paste / fill. Hãy dùng phím tắt (`Ctrl+C`, `Ctrl+V`, `Ctrl+D`, `Ctrl+R`) hoặc fill handle.
 
 ---
 
 ## Khi nào nên dùng thư viện khác
 
-Cân nhắc thư viện grid đầy đủ tính năng (AG Grid, TanStack Table, Handsontable) nếu bạn cần:
+Cân nhắc thư viện grid đầy đủ tính năng (AG Grid, Handsontable) nếu bạn cần:
 
-- Chọn vùng hình chữ nhật nhiều dòng
-- Cột hoặc dòng cố định (pinned)
-- UI ẩn/hiện/sắp xếp cột built-in
-- Sort, filter, và phân trang server-side UI
-- Dòng tree / nhóm
-- Merge cell
-- Đánh giá công thức kiểu Excel
-- Hỗ trợ cảm ứng mobile
+- Row model phía server với UI sort, filter và phân trang
+- Dòng tree / nhóm, pivot, master-detail
+- Merge cell hoặc ghim dòng dữ liệu
+- Kéo-thả đổi thứ tự cột
+- Công thức kiểu Excel hoặc xuất `.xlsx`
+- Chiều cao dòng thay đổi
+
+Với bảng chỉ đọc có giao diện tùy biến hoàn toàn, thư viện headless như TanStack Table phù hợp hơn.
 
 edit-table-pro phù hợp nhất cho **form nhập liệu dạng bảng** — dataset giới hạn nơi người dùng cần sửa nhiều dòng nhanh, với validate, tự động lưu, undo/redo, và fill-down.

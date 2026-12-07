@@ -76,7 +76,7 @@ Hierarchical (parent-child) rows, row groups, pivot and master-detail are not su
 
 ## No pinned rows
 
-The header row stays visible while scrolling (`sticky`), and `footer` on a column adds a sticky summary row. Pinning arbitrary data rows to the top or bottom is not supported.
+With `sticky`, the header row stays visible while scrolling, and `footer` on a column adds a sticky summary row. Pinning arbitrary data rows to the top or bottom is not supported.
 
 ---
 
